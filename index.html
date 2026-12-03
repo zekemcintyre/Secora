@@ -1,17 +1,469 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sercora Social Care Consultancy</title>
-    <meta name="description" content="Independent children's social care consultancy and advocacy for families and Local Authorities across the United Kingdom. Restorative, legally informed and child-centred." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sercora Social Care</title>
+<meta name="description" content="Independent social work support in England. Advocacy for parents involved with children's services, help for fathers seeking contact with their children through Cafcass and the family court, and consultancy for children's homes. Led by a Social Work England registered social worker.">
+<meta property="og:title" content="Sercora Social Care Consultancy">
+<meta property="og:description" content="Independent social work support for parents, fathers and children's homes across England.">
+<link rel="icon" href="/mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, professional, reassuring: a chambers brochure, not an advert
+   IDEA   the case file: clear papers, a seal of trust (the Sercora shield), plain answers
+   PICTURE the Sercora logo set on a plaque, with two working papers fanned behind it
+   COLOUR white ground, Sercora navy fields, Sercora gold for marks and actions
+   TYPE   Cormorant Garamond for titles (echoes the wordmark) + Source Sans 3
+   LAYOUT hero: text left, plaque scene right; phone: text, scene, buttons stacked */
+:root{color-scheme:light;--navy:#10234a;--navy2:#0a1832;--gold:#b8892f;--gold2:#d9b25e;--ink:#1a2233;--mute:#4f5a6e;--line:#dfe3ea;--tint:#f2f4f8;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,5.2vw,62px)}
+h2{font-size:clamp(32px,3.8vw,46px);color:var(--navy)}
+h3{font-size:26px;color:var(--navy)}
+p{margin:0 0 1em}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:3px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.gold:hover{background:#9f7424}
+.btn.line{border-color:rgba(255,255,255,.55);color:#fff}
+.btn.line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy:hover{background:var(--navy2)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+h2+.lead{margin-top:18px}
 
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px);max-width:1300px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand img{height:52px;width:auto}
+.fbrand img{height:100%;width:auto}
+.brand b{display:block;font:600 27px/1 "Cormorant Garamond",Georgia,serif;color:var(--navy);letter-spacing:.06em}
+.brand small{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--gold);font-weight:600;margin-top:3px}
+nav{display:flex;gap:26px;margin-left:auto;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:16px;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--gold)}
+.bar .btn{flex:none}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 20%,#1b3566 0%,var(--navy) 45%,var(--navy2) 100%);color:#fff;padding:clamp(48px,6vw,88px) max(5vw,18px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{color:#fff}
+.hero h1 span{display:block;color:var(--gold2);font-weight:500}
+.hero p{font-size:19px;color:#d6dcea;max-width:56ch;margin:22px 0 30px}
+.paths{display:flex;flex-wrap:wrap;gap:14px}
+.reg{display:flex;align-items:center;gap:12px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);font-size:15.5px;color:#c9d1e3}
+.reg svg{flex:none}
+.scene{position:relative;height:clamp(380px,40vw,500px)}
+.paper{position:absolute;background:#fff;color:var(--ink);border-radius:4px;box-shadow:0 22px 40px -18px rgba(0,0,0,.55);padding:26px 26px 22px;width:62%}
+.paper .tag{font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+.paper h4{margin:6px 0 14px;font:600 21px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--navy)}
+.paper i{display:block;height:7px;border-radius:4px;background:#e6e9ef;margin:9px 0}
+.paper ul{list-style:none;margin:0;padding:0;font-size:14px;color:var(--mute)}
+.paper li{display:flex;gap:9px;align-items:center;margin:7px 0}
+.paper li:before{content:"";flex:none;width:15px;height:15px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/100% no-repeat}
+.p1{left:0;top:6%;transform:rotate(-5deg)}
+.p2{right:0;top:2%;transform:rotate(4deg)}
+.plaque{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(52%,270px);background:#fff;border-radius:4px;padding:26px 26px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(184,137,47,.35),inset 0 0 0 7px #fff,inset 0 0 0 8px rgba(184,137,47,.45)}
+@media (prefers-reduced-motion:no-preference){.plaque{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.p1,.p2{animation:fade .9s .25s both}}
+@keyframes rise{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* trust strip */
+.trust{border-bottom:1px solid var(--line);padding:22px max(5vw,18px)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.trust div{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--mute);line-height:1.4}
+.trust b{display:block;color:var(--navy);font-size:16.5px}
+.ico{flex:none;width:36px;height:36px;border-radius:50%;background:var(--tint);display:grid;place-items:center}
+
+/* audience split */
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.card{border:1px solid var(--line);border-radius:6px;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;background:#fff}
+.card.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.dark h3{color:#fff}
+.card.dark p{color:#d3d9e6}
+.card .k{font-weight:700;font-size:14px;color:var(--gold);margin-bottom:10px}
+.card h3{font-size:25px;margin-bottom:12px}
+.card.dark .k{color:var(--gold2)}
+.card ul{margin:6px 0 26px;padding-left:20px}
+.card li{margin:6px 0}
+.card .btn{margin-top:auto;align-self:flex-start}
+
+/* detail sections */
+.tint{background:var(--tint)}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.sit{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px}
+.tint .sit span{background:#fff}
+.sit span{background:var(--tint);border:1px solid var(--line);border-radius:30px;padding:8px 16px;font-size:15.5px;font-weight:500;color:var(--navy)}
+.list{display:grid;gap:0;border-top:1px solid var(--line)}
+.list div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.list b{display:block;font-size:18px;color:var(--navy);margin-bottom:2px}
+.list p{margin:0;color:var(--mute);font-size:16px}
+.tint .note{background:#fff}
+.note{margin-top:24px;padding:18px 20px;border-left:3px solid var(--gold);background:var(--tint);font-size:15.5px;color:var(--mute)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}
+.svc h3{font-size:24px;margin:16px 0 10px}
+.svc p{color:var(--mute);font-size:16px;margin:0}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px;position:relative}
+.steps:before{content:"";position:absolute;left:26px;right:26px;top:26px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.step{position:relative}
+.dot{width:54px;height:54px;border-radius:50%;background:var(--navy);border:3px solid var(--gold);display:grid;place-items:center;position:relative;margin-bottom:20px}
+.step h3{font-size:25px;margin-bottom:8px}
+.step p{color:var(--mute);font-size:16.5px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:center}
+.seal{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(28px,4vw,52px);box-shadow:0 24px 50px -30px rgba(16,35,74,.35)}
+.seal img{margin:0 auto;width:100%;max-width:340px}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.vals b{display:block;color:var(--navy);font-size:17px;margin-bottom:4px}
+.vals span{font-size:15px;color:var(--mute);line-height:1.45;display:block}
+
+/* faq */
+.faq{max-width:860px;margin:36px auto 0}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-weight:600;font-size:18.5px;color:var(--navy);position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:8px;top:16px;font-size:28px;font-weight:400;color:var(--gold)}
+details[open] summary:after{content:"\2212"}
+details p{color:var(--mute);margin:-6px 0 22px;max-width:70ch}
+
+/* contact */
+.contact{background:var(--navy);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,90px)}
+.contact h2{color:#fff}
+.contact .lead{color:#cdd5e5}
+.direct{margin-top:30px;display:grid;gap:16px}
+.direct div{display:flex;gap:14px;align-items:center}
+.direct .ico{background:rgba(255,255,255,.1)}
+.direct a{color:#fff;font-weight:600;overflow-wrap:anywhere}
+.direct small{display:block;color:#aab5cc;font-size:14px}
+form{background:#fff;color:var(--ink);border-radius:6px;padding:clamp(24px,3.5vw,40px);display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px;color:var(--navy)}
+input,select,textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:12px 14px;border:1px solid #c7cdd8;border-radius:3px;background:#fff;color:var(--ink);min-height:48px}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,137,47,.25)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--mute)}
+.chk input{width:20px;height:20px;min-height:0;margin-top:3px;flex:none;accent-color:var(--navy)}
+.chk label{font-weight:400;color:var(--mute);margin:0}
+.msg{display:none;padding:14px 16px;border-radius:3px;background:#eef6ef;color:#1f5130;font-size:15.5px}
+.msg.err{background:#fbeeee;color:#7a1f1f}
+
+/* footer */
+footer{background:var(--navy2);color:#b6c0d4;padding:56px max(5vw,18px) 34px;font-size:15.5px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:40px}
+.fbrand{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.fbrand span{display:grid;place-items:center;background:#fff;border-radius:4px;padding:8px;width:64px;height:72px;flex:none}
+.fbrand b{font:600 26px/1 "Cormorant Garamond",Georgia,serif;color:#fff;letter-spacing:.06em;display:block}
+.fbrand i{font-style:normal;color:var(--gold2);font-size:14px}
+footer h4{color:#fff;font-size:15px;margin:4px 0 14px;font-weight:700}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+footer a{text-decoration:none;color:#dfe5f0}
+footer a:hover{color:var(--gold2)}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:42px;padding-top:24px;font-size:14px;line-height:1.55}
+.privacy{margin-top:18px;border:0}
+.privacy summary{font-size:15px;color:#fff;padding:8px 30px 8px 0}
+.privacy summary:after{top:0;font-size:24px;color:var(--gold2)}
+.privacy div{color:#b6c0d4;font-size:14.5px;max-width:80ch;padding:6px 0 10px}
+.privacy p{color:#b6c0d4;margin:0 0 10px}
+.privacy h5{color:#fff;font-size:14.5px;margin:16px 0 4px}
+
+/* responsive */
+@media (max-width:1020px){nav{gap:18px}nav a{font-size:15px}.split{grid-template-columns:minmax(0,1fr)}.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+ .bar{flex-wrap:wrap;gap:10px 16px}
+ nav{order:3;width:100%;margin:0;gap:20px;overflow-x:auto;padding-bottom:2px}
+ nav a{flex:none}
+ .bar .btn{margin-left:auto;min-height:44px;padding:10px 16px}
+ .hero .wrap,.two,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .scene{height:420px;max-width:560px;width:100%;margin:0 auto}
+ .about .seal{max-width:440px}
+}
+@media (max-width:640px){
+ body{font-size:16.5px}
+ .brand img{height:44px}.brand b{font-size:23px}.brand small{font-size:10.5px}
+ .split,.grid3,.row2,.vals,.fgrid{grid-template-columns:minmax(0,1fr)}
+ .trust .wrap{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:minmax(0,1fr);gap:8px}
+ .steps:before{left:26px;right:auto;top:26px;bottom:26px;width:2px;height:auto;background:linear-gradient(180deg,var(--gold),var(--gold2))}
+ .step{display:grid;grid-template-columns:54px minmax(0,1fr);gap:18px}
+ .dot{margin:0}
+ .scene{height:360px}
+ .paper{width:70%;padding:18px}
+ .paper h4{font-size:18px}
+ .paths .btn{width:100%}
+ .hero p{font-size:17.5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="bar">
+  <a class="brand" href="#top" aria-label="Sercora Social Care Consultancy, home">
+   <img src="/mark.webp" alt="" width="180" height="213">
+   <span><b>SERCORA</b><small>SOCIAL CARE CONSULTANCY</small></span>
+  </a>
+  <nav aria-label="Main">
+   <a href="#parents">Parent advocacy</a>
+   <a href="#fathers">For fathers</a>
+   <a href="#homes">Children's homes</a>
+   <a href="#how">How it works</a>
+   <a href="#about">About</a>
+   <a href="#faq">FAQs</a>
+  </nav>
+  <a class="btn gold" href="#contact">Make an enquiry</a>
+ </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Independent social work expertise. <span>On your side.</span></h1>
+   <p>Sercora stands beside parents when children's services are involved, helps fathers who are fighting to see their children, and supports children's homes to be ready for Ofsted. You get a qualified social worker who knows how the system works from the inside, and explains it in plain English.</p>
+   <div class="paths">
+    <a class="btn gold" href="#parents">Children's services are involved</a>
+    <a class="btn line" href="#fathers">I'm a father seeking contact</a>
+    <a class="btn line" href="#homes">I run a children's home</a>
+   </div>
+   <div class="reg">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2l12 4.5v9.2c0 7.6-5.1 13.6-12 16.3C10.1 29.3 5 23.3 5 15.7V6.5z" fill="none" stroke="#d9b25e" stroke-width="2"/><path d="M11.5 17l4 3.8 7-7.6" fill="none" stroke="#d9b25e" stroke-width="2.2"/></svg>
+    <span>Led by a qualified social worker registered with Social Work England, with a local authority background.</span>
+   </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+   <div class="paper p1">
+    <div class="tag">CHILD ARRANGEMENTS</div>
+    <h4>Preparing for your Cafcass interview</h4>
+    <ul><li>What Cafcass will ask you</li><li>Your proposals for contact</li><li>Evidence that helps your case</li></ul>
+    <i style="width:90%"></i><i style="width:70%"></i>
+   </div>
+   <div class="paper p2">
+    <div class="tag">CHILDREN'S HOMES</div>
+    <h4>Inspection readiness review</h4>
+    <ul><li>Records and case files</li><li>Safeguarding practice</li><li>Children's voice and outcomes</li></ul>
+    <i style="width:85%"></i><i style="width:60%"></i>
+   </div>
+   <div class="plaque"><img src="/logo.webp" alt="Sercora Social Care Consultancy logo" width="560" height="588"></div>
+  </div>
+ </div>
+</section>
+
+<section class="trust" aria-label="Why Sercora">
+ <div class="wrap">
+  <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1l7 2.6v5.3c0 4.4-3 7.8-7 9.1-4-1.3-7-4.7-7-9.1V3.6z" fill="#10234a"/></svg></span><span><b>SWE registered</b>Qualified, regulated social worker</span></div>
+  <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 16V7l7-5 7 5v9h-5v-5H7v5z" fill="#10234a"/></svg></span><span><b>Inside knowledge</b>Local authority experience</span></div>
+  <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="#10234a" stroke-width="2"/><path d="M9 5v4l3 2" stroke="#b8892f" stroke-width="2" fill="none"/></svg></span><span><b>Independent</b>Not part of the council or the court</span></div>
+  <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 4h12v8H7l-4 3z" fill="#10234a"/></svg></span><span><b>Across England</b>Support by phone and video call</span></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Who we help</h2>
+  <p class="lead">Different situations, one standard of care: honest advice, clear next steps, and someone who understands social work from the inside.</p>
+  <div class="split">
+   <div class="card dark">
+    <div class="k">Parent advocacy</div>
+    <h3>Children's services are involved with your family</h3>
+    <p>A social worker's assessment or a child protection plan can leave you feeling judged and unheard. Sercora helps you understand what's being asked of you and make sure your voice is heard.</p>
+    <ul><li>Child in need and child protection plans</li><li>Preparing for meetings</li><li>Making sure your views are heard</li></ul>
+    <a class="btn gold" href="#parents">Parent advocacy</a>
+   </div>
+   <div class="card">
+    <div class="k">For fathers</div>
+    <h3>You want to be part of your child's life</h3>
+    <p>Contact has stopped, or the arrangements aren't working, and the court process feels stacked against you. Sercora helps you understand what's happening and present yourself at your best.</p>
+    <ul><li>Cafcass and Section 7 reports explained</li><li>Preparing for interviews and hearings</li><li>Practical, child-focused contact proposals</li></ul>
+    <a class="btn navy" href="#fathers">Support for fathers</a>
+   </div>
+   <div class="card">
+    <div class="k">For children's homes</div>
+    <h3>You want to give children the best care, and show it</h3>
+    <p>Independent quality assurance and practice support for registered managers and providers who want to be confident before Ofsted arrives.</p>
+    <ul><li>Mock inspections and practice audits</li><li>Policy and procedure review</li><li>Safeguarding training for staff</li></ul>
+    <a class="btn navy" href="#homes">Support for children's homes</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" id="parents">
+ <div class="wrap">
+  <h2>Advocacy for parents</h2>
+  <p class="lead">When children's services become involved with your family, it can feel as if decisions are being made without you. Sercora offers independent advocacy from a qualified social worker who understands the system from the inside. We help you understand what is happening and what is being asked of you, prepare for meetings, and make sure your views are heard, always with your child's wellbeing at the centre.</p>
+  <a class="btn navy" href="#contact" style="margin-top:12px">Talk to us about advocacy</a>
+ </div>
+</section>
+
+<section class="band" id="fathers">
+ <div class="wrap two">
+  <div>
+   <h2>Support for fathers seeking contact</h2>
+   <p class="lead" style="margin-top:18px">Perhaps it's been months of silence, a Cafcass letter you don't understand, or a hearing date that's coming fast. You don't have to work it out alone.</p>
+   <div class="sit" aria-label="Situations we help with">
+    <span>Contact has stopped</span><span>Cafcass has been in touch</span><span>Section 7 report ordered</span><span>Applying with form C100</span><span>Mediation or MIAM</span><span>Allegations made against you</span>
+   </div>
+   <div class="note"><strong>Please note:</strong> Sercora is not a firm of solicitors and does not give legal advice or represent you in court. We give independent social work guidance, which you can use alongside a solicitor or on your own.</div>
+  </div>
+  <div class="list">
+   <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3h12v12H3z" fill="none" stroke="#10234a" stroke-width="2"/><path d="M6 7h6M6 10h4" stroke="#b8892f" stroke-width="2"/></svg></span><span><b>Understand the process</b><p>What Cafcass does, what a Section 7 report is, and what the court will be looking for, explained step by step.</p></span></div>
+   <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="6" r="3" fill="#10234a"/><path d="M3 16c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" fill="#10234a"/></svg></span><span><b>Prepare for Cafcass</b><p>Practise the conversations ahead of you, so you can stay calm and keep the focus on your child.</p></span></div>
+   <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2h7l3 3v11H4z" fill="none" stroke="#10234a" stroke-width="2"/><path d="M7 10l2 2 3-4" stroke="#b8892f" stroke-width="2" fill="none"/></svg></span><span><b>Review reports with you</b><p>Go through reports and letters together, understand the recommendations, and identify anything you want to respond to.</p></span></div>
+   <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 9h14M9 2v14" stroke="#10234a" stroke-width="2"/><circle cx="9" cy="9" r="3" fill="#b8892f"/></svg></span><span><b>Build a realistic contact plan</b><p>Child-focused proposals for how contact could work, which show the court you've thought about your child's needs.</p></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" id="homes">
+ <div class="wrap">
+  <h2>Consultancy for children's homes</h2>
+  <p class="lead" style="margin-top:18px">Independent, practical support for registered managers and responsible individuals. We look at your home the way an inspector would, and help you put things right before anyone else has to point them out.</p>
+  <div class="grid3">
+   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5" fill="none" stroke="#10234a" stroke-width="2"/><path d="M12 12l4 4" stroke="#b8892f" stroke-width="2.4"/></svg></span><h3>Mock inspections</h3><p>A full review against the Ofsted inspection framework for children's homes, with a clear written report and action plan.</p></div>
+   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2h10v14H4z" fill="none" stroke="#10234a" stroke-width="2"/><path d="M7 6h4M7 9h4M7 12h2" stroke="#b8892f" stroke-width="2"/></svg></span><h3>Practice audits</h3><p>Case files, care plans, risk assessments and daily records checked for quality, consistency and the child's voice.</p></div>
+   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3h12v4H3zM3 9h12v6H3z" fill="none" stroke="#10234a" stroke-width="2"/></svg></span><h3>Policy review</h3><p>Policies and procedures brought up to date with the Children's Homes Regulations and the Quality Standards.</p></div>
+   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1l7 2.6v5.3c0 4.4-3 7.8-7 9.1-4-1.3-7-4.7-7-9.1V3.6z" fill="none" stroke="#10234a" stroke-width="2"/></svg></span><h3>Safeguarding training</h3><p>Practical sessions for staff teams, built around real situations in residential care.</p></div>
+   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 14l4-5 3 3 6-8" fill="none" stroke="#10234a" stroke-width="2"/><circle cx="15" cy="4" r="2" fill="#b8892f"/></svg></span><h3>Improvement support</h3><p>Help to act on inspection findings or concerns, with clear priorities and follow-up visits.</p></div>
+   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="6" cy="7" r="2.5" fill="#10234a"/><circle cx="12" cy="7" r="2.5" fill="#b8892f"/><path d="M1.5 15c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M7.5 15c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" fill="none" stroke="#10234a" stroke-width="1.6"/></svg></span><h3>Mentoring for managers</h3><p>Reflective support for registered managers and senior staff carrying the weight of the home.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how">
+ <div class="wrap">
+  <h2>How it works</h2>
+  <p class="lead" style="margin-top:18px">Simple, clear and agreed with you at every stage.</p>
+  <div class="steps">
+   <div class="step"><span class="dot"><svg width="22" height="22" viewBox="0 0 18 18"><path d="M3 4h12v8H7l-4 3z" fill="#d9b25e"/></svg></span><div><h3>Get in touch</h3><p>Send a short enquiry telling us what's happening. Everything you share is treated in confidence.</p></div></div>
+   <div class="step"><span class="dot"><svg width="22" height="22" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="none" stroke="#d9b25e" stroke-width="2"/><path d="M9 5.5V9l2.5 1.5" stroke="#d9b25e" stroke-width="2" fill="none"/></svg></span><div><h3>Initial conversation</h3><p>A call to understand your situation and what you need, with honest advice on whether we're the right fit.</p></div></div>
+   <div class="step"><span class="dot"><svg width="22" height="22" viewBox="0 0 18 18"><path d="M4 9.5l3.4 3.2L14 5.5" fill="none" stroke="#d9b25e" stroke-width="2.4"/></svg></span><div><h3>A clear plan</h3><p>You receive a written outline of the work and the fee before anything starts. No surprises.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band about tint" id="about">
+ <div class="wrap">
+  <div class="seal"><img src="/logo.webp" alt="Sercora Social Care Consultancy logo: a shield with a tree and two children" width="560" height="588" loading="lazy"></div>
+  <div>
+   <h2>About Sercora</h2>
+   <p class="lead" style="margin-top:18px">Sercora Social Care Consultancy was founded by a qualified social worker, registered with Social Work England, with a background in local authority children's services.</p>
+   <p>Having worked inside the system, we know how decisions get made, what professionals are looking for, and how confusing it can feel from the other side of the table. Sercora exists to close that gap: to give parents a fair chance to be heard, and to help children's homes deliver the care children deserve.</p>
+   <p>Supporting families. Strengthening services.</p>
+   <div class="vals">
+    <div><b>Child-centred</b><span>The child's safety, wellbeing and voice come first.</span></div>
+    <div><b>Integrity</b><span>Honest advice, even when it isn't what you hoped to hear.</span></div>
+    <div><b>Clarity</b><span>Complex processes turned into clear next steps.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap">
+  <h2 style="text-align:center">Common questions</h2>
+  <div class="faq">
+   <details><summary>Are you a solicitor?</summary><p>No. Sercora provides independent social work guidance, not legal advice or representation. You can use Sercora alongside a solicitor, or on your own if you are representing yourself and want expert help with the social work side of your case.</p></details>
+   <details><summary>Can you guarantee I'll get contact with my child?</summary><p>No one can honestly promise that. Decisions are made by the court, based on what is best for your child. What we can do is help you understand the process, prepare properly and present your case in a calm, child-focused way.</p></details>
+   <details><summary>How much does it cost?</summary><p>Every situation is different, so after your initial conversation you'll receive a written quote before any work begins. Our aim is to make expert support affordable for people who can't stretch to ongoing solicitors' fees.</p></details>
+   <details><summary>Do you work across England?</summary><p>Yes. Most support is delivered by phone and video call, so it doesn't matter where in England you live. For children's homes, on-site work can be arranged.</p></details>
+   <details><summary>Is what I tell you confidential?</summary><p>Yes, your information is handled in line with UK data protection law. As registered social workers, we also have a professional duty to act if we believe a child is at risk of serious harm. We will always be open with you about this.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Make an enquiry</h2>
+   <p class="lead" style="margin-top:18px">Tell us a little about your situation. There's no obligation, and we'll get back to you to arrange an initial conversation.</p>
+   <div class="direct">
+    <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 4h14v10H2z" fill="none" stroke="#d9b25e" stroke-width="1.8"/><path d="M2 4l7 6 7-6" fill="none" stroke="#d9b25e" stroke-width="1.8"/></svg></span><span><small>Email</small><a href="mailto:info@sercora.co.uk">info@sercora.co.uk</a></span></div>
+    <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1.5c3.3 0 6 2.6 6 5.8 0 4.3-6 9.2-6 9.2s-6-4.9-6-9.2c0-3.2 2.7-5.8 6-5.8z" fill="none" stroke="#d9b25e" stroke-width="1.8"/><circle cx="9" cy="7.3" r="2" fill="#d9b25e"/></svg></span><span><small>Area covered</small>England, by phone and video</span></div>
+   </div>
+  </div>
+  <form id="enq" novalidate>
+   <div class="row2">
+    <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+    <div><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+   </div>
+   <div><label for="f-email">Email address</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+   <div><label for="f-who">I am</label>
+    <select id="f-who" name="who"><option>A parent with children's services involved</option><option>A father seeking contact with my child</option><option>A parent in another situation</option><option>A children's home manager or provider</option><option>A professional or organisation</option></select></div>
+   <div><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" placeholder="A few lines about your situation is plenty." required></textarea></div>
+   <div class="chk"><input id="f-ok" type="checkbox" required><label for="f-ok">I agree to Sercora using these details to respond to my enquiry, as set out in the privacy notice.</label></div>
+   <div class="msg" id="f-out" role="status"></div>
+   <button class="btn navy" type="submit" style="justify-self:start">Send enquiry</button>
+  </form>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div>
+    <div class="fbrand"><span><img src="/mark.webp" alt="" width="180" height="213" loading="lazy"></span><div><b>SERCORA</b><i>Supporting families. Strengthening services.</i></div></div>
+    <p>Independent social work support for parents, fathers and children's homes across England.</p>
+   </div>
+   <div><h4>Services</h4><ul><li><a href="#parents">Parent advocacy</a></li><li><a href="#fathers">Support for fathers</a></li><li><a href="#homes">Children's homes consultancy</a></li><li><a href="#how">How it works</a></li></ul></div>
+   <div><h4>Sercora</h4><ul><li><a href="#about">About</a></li><li><a href="#faq">FAQs</a></li><li><a href="#contact">Contact</a></li><li><a href="#privacy">Privacy notice</a></li></ul></div>
+  </div>
+  <div class="legal">
+   <p style="margin:0">Sercora Social Care Consultancy provides independent social work guidance. We are not a firm of solicitors and do not provide legal advice or representation.</p>
+   <details class="privacy" id="privacy">
+    <summary>Privacy notice</summary>
+    <div>
+     <p>This notice explains how Sercora Social Care Consultancy ("Sercora", "we") uses personal information. We are the data controller for information you give us.</p>
+     <h5>What we collect</h5><p>Your name, contact details and anything you choose to tell us about your situation when you make an enquiry or use our services. This may include information about children and family circumstances.</p>
+     <h5>Why we use it</h5><p>To respond to your enquiry and, if you become a client, to provide our services. Our lawful bases are your consent and taking steps at your request before entering a contract. Where information about health or family circumstances is involved, we handle it with additional care and only for these purposes.</p>
+     <h5>Sharing</h5><p>We do not sell or share your information for marketing. We only share it with your agreement, where the law requires it, or where we believe a child is at risk of serious harm.</p>
+     <h5>How long we keep it</h5><p>Enquiry details are kept only as long as needed to deal with your enquiry. Client records are kept for as long as professional and legal requirements set.</p>
+     <h5>Your rights</h5><p>You can ask to see, correct or delete your information, or object to how we use it, by emailing info@sercora.co.uk. You can also complain to the Information Commissioner's Office at ico.org.uk.</p>
+    </div>
+   </details>
+   <p style="margin:18px 0 0">&copy; <span id="yr">2026</span> Sercora Social Care Consultancy. All rights reserved.</p>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+ const yr=document.getElementById('yr');yr.textContent=new Date().getFullYear();
+ const openPrivacy=()=>{if(location.hash==='#privacy'){document.getElementById('privacy').open=true}};
+ window.addEventListener('hashchange',openPrivacy);openPrivacy();
+ document.querySelectorAll('a[href="#privacy"]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('privacy').open=true}));
+ const f=document.getElementById('enq'),out=document.getElementById('f-out');
+ f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const show=(t,err)=>{out.textContent=t;out.className='msg'+(err?' err':'');out.style.display='block'};
+  if(!v('f-name')||!v('f-email')||!v('f-msg')){show('Please add your name, email address and a short message.',true);return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('f-email'))){show('Please check your email address.',true);return}
+  if(!document.getElementById('f-ok').checked){show('Please tick the box to agree to us using your details.',true);return}
+  const body='Name: '+v('f-name')+'\nEmail: '+v('f-email')+'\nPhone: '+(v('f-phone')||'not given')+'\nI am: '+v('f-who')+'\n\n'+v('f-msg');
+  const link='mailto:info@sercora.co.uk?subject='+encodeURIComponent('Website enquiry from '+v('f-name'))+'&body='+encodeURIComponent(body);
+  show('Your email app should now open with your enquiry ready to send. If it doesn’t, please email info@sercora.co.uk directly.');
+  location.href=link;
+ });
+}
+</script>
+</body>
+</html>
