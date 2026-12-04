@@ -408,6 +408,7 @@ footer a:hover{color:var(--gold2)}
     <select id="f-who" name="who"><option>A parent with children's services involved</option><option>A father seeking contact with my child</option><option>A parent in another situation</option><option>A children's home manager or provider</option><option>A professional or organisation</option></select></div>
    <div><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" placeholder="A few lines about your situation is plenty." required></textarea></div>
    <div class="chk"><input id="f-ok" type="checkbox" required><label for="f-ok">I agree to Sercora using these details to respond to my enquiry, as set out in the privacy notice.</label></div>
+   <input type="checkbox" id="f-bot" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
    <div class="msg" id="f-out" role="status"></div>
    <button class="btn navy" type="submit" style="justify-self:start">Send enquiry</button>
   </form>
@@ -434,7 +435,7 @@ footer a:hover{color:var(--gold2)}
      <p>This notice explains how Sercora Social Care Consultancy ("Sercora", "we") uses personal information. We are the data controller for information you give us.</p>
      <h5>What we collect</h5><p>Your name, contact details and anything you choose to tell us about your situation when you make an enquiry or use our services. This may include information about children and family circumstances.</p>
      <h5>Why we use it</h5><p>To respond to your enquiry and, if you become a client, to provide our services. Our lawful bases are your consent and taking steps at your request before entering a contract. Where information about health or family circumstances is involved, we handle it with additional care and only for these purposes.</p>
-     <h5>Sharing</h5><p>We do not sell or share your information for marketing. We only share it with your agreement, where the law requires it, or where we believe a child is at risk of serious harm.</p>
+     <h5>Sharing</h5><p>Enquiries sent through this website are delivered to us by our form provider, Web3Forms, which processes them on our behalf. We do not sell or share your information for marketing. We only share it with your agreement, where the law requires it, or where we believe a child is at risk of serious harm.</p>
      <h5>How long we keep it</h5><p>Enquiry details are kept only as long as needed to deal with your enquiry. Client records are kept for as long as professional and legal requirements set.</p>
      <h5>Your rights</h5><p>You can ask to see, correct or delete your information, or object to how we use it, by emailing info@sercora.co.uk. You can also complain to the Information Commissioner's Office at ico.org.uk.</p>
     </div>
@@ -450,6 +451,7 @@ footer a:hover{color:var(--gold2)}
  const openPrivacy=()=>{if(location.hash==='#privacy'){document.getElementById('privacy').open=true}};
  window.addEventListener('hashchange',openPrivacy);openPrivacy();
  document.querySelectorAll('a[href="#privacy"]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('privacy').open=true}));
+ const WEB3FORMS_KEY='78de63a4-3684-41e4-8160-3186cc1d5de0';
  const f=document.getElementById('enq'),out=document.getElementById('f-out');
  f.addEventListener('submit',e=>{
   e.preventDefault();
@@ -458,10 +460,17 @@ footer a:hover{color:var(--gold2)}
   if(!v('f-name')||!v('f-email')||!v('f-msg')){show('Please add your name, email address and a short message.',true);return}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('f-email'))){show('Please check your email address.',true);return}
   if(!document.getElementById('f-ok').checked){show('Please tick the box to agree to us using your details.',true);return}
-  const body='Name: '+v('f-name')+'\nEmail: '+v('f-email')+'\nPhone: '+(v('f-phone')||'not given')+'\nI am: '+v('f-who')+'\n\n'+v('f-msg');
-  const link='mailto:info@sercora.co.uk?subject='+encodeURIComponent('Website enquiry from '+v('f-name'))+'&body='+encodeURIComponent(body);
-  show('Your email app should now open with your enquiry ready to send. If it doesn’t, please email info@sercora.co.uk directly.');
-  location.href=link;
+  const btn=f.querySelector('button[type=submit]');
+  btn.disabled=true;btn.textContent='Sending\u2026';
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Website enquiry from '+v('f-name'),from_name:'Sercora website',
+    name:v('f-name'),email:v('f-email'),phone:v('f-phone')||'not given',enquiry_type:v('f-who'),message:v('f-msg'),botcheck:document.getElementById('f-bot').checked})})
+  .then(r=>r.json()).then(d=>{
+   if(!d.success)throw new Error(d.message||'failed');
+   f.reset();show('Thank you. Your enquiry has been sent and we will be in touch soon.');
+  }).catch(()=>{
+   show('Sorry, your enquiry could not be sent just now. Please email info@sercora.co.uk directly.',true);
+  }).finally(()=>{btn.disabled=false;btn.textContent='Send enquiry'});
  });
 }
 </script>
