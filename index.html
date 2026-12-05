@@ -51,7 +51,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-
 .brand b{display:block;font:600 27px/1 "Cormorant Garamond",Georgia,serif;color:var(--navy);letter-spacing:.06em}
 .brand small{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--gold);font-weight:600;margin-top:3px}
 nav{display:flex;gap:26px;margin-left:auto;align-items:center}
-nav a{text-decoration:none;font-weight:500;font-size:16px;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
+nav a{white-space:nowrap;text-decoration:none;font-weight:500;font-size:16px;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
 nav a:hover{border-bottom-color:var(--gold)}
 .bar .btn{flex:none}
 
@@ -184,11 +184,13 @@ footer a:hover{color:var(--gold2)}
 
 /* responsive */
 @media (max-width:1020px){nav{gap:18px}nav a{font-size:15px}.split{grid-template-columns:minmax(0,1fr)}.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){
+@media (max-width:1200px){
  .bar{flex-wrap:wrap;gap:10px 16px}
- nav{order:3;width:100%;margin:0;gap:20px;overflow-x:auto;padding-bottom:2px}
+ nav{order:3;width:100%;margin:0;gap:24px;overflow-x:auto;padding-bottom:2px}
  nav a{flex:none}
  .bar .btn{margin-left:auto;min-height:44px;padding:10px 16px}
+}
+@media (max-width:900px){
  .hero .wrap,.two,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
  .scene{height:420px;max-width:560px;width:100%;margin:0 auto}
  .about .seal{max-width:440px}
@@ -222,6 +224,7 @@ footer a:hover{color:var(--gold2)}
    <a href="#parents">Parent advocacy</a>
    <a href="#fathers">For fathers</a>
    <a href="#homes">Children's homes</a>
+   <a href="#training">Training</a>
    <a href="#how">How it works</a>
    <a href="#about">About</a>
    <a href="#faq">FAQs</a>
@@ -236,7 +239,7 @@ footer a:hover{color:var(--gold2)}
  <div class="wrap">
   <div>
    <h1>Independent social work expertise. <span>On your side.</span></h1>
-   <p>Sercora stands beside parents when children's services are involved, helps fathers who are fighting to see their children, and supports children's homes to be ready for Ofsted. You get a qualified social worker who knows how the system works from the inside, and explains it in plain English.</p>
+   <p>Sercora stands beside parents when children's services are involved, helps fathers who are fighting to see their children, and supports children's homes to be ready for Ofsted. You get a qualified social worker with 17 years' experience, who knows how the system works from the inside and explains it in plain English.</p>
    <div class="paths">
     <a class="btn gold" href="#parents">Children's services are involved</a>
     <a class="btn line" href="#fathers">I'm a father seeking contact</a>
@@ -244,7 +247,7 @@ footer a:hover{color:var(--gold2)}
    </div>
    <div class="reg">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2l12 4.5v9.2c0 7.6-5.1 13.6-12 16.3C10.1 29.3 5 23.3 5 15.7V6.5z" fill="none" stroke="#d9b25e" stroke-width="2"/><path d="M11.5 17l4 3.8 7-7.6" fill="none" stroke="#d9b25e" stroke-width="2.2"/></svg>
-    <span>Led by a qualified social worker registered with Social Work England, with a local authority background.</span>
+    <span>Led by a qualified social worker with 17 years' experience, registered with Social Work England.</span>
    </div>
   </div>
   <div class="scene" aria-hidden="true">
@@ -268,7 +271,7 @@ footer a:hover{color:var(--gold2)}
 <section class="trust" aria-label="Why Sercora">
  <div class="wrap">
   <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1l7 2.6v5.3c0 4.4-3 7.8-7 9.1-4-1.3-7-4.7-7-9.1V3.6z" fill="#10234a"/></svg></span><span><b>SWE registered</b>Qualified, regulated social worker</span></div>
-  <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 16V7l7-5 7 5v9h-5v-5H7v5z" fill="#10234a"/></svg></span><span><b>Inside knowledge</b>Local authority experience</span></div>
+  <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 16V7l7-5 7 5v9h-5v-5H7v5z" fill="#10234a"/></svg></span><span><b>17 years' experience</b>Including local authority practice</span></div>
   <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="#10234a" stroke-width="2"/><path d="M9 5v4l3 2" stroke="#b8892f" stroke-width="2" fill="none"/></svg></span><span><b>Independent</b>Not part of the council or the court</span></div>
   <div><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 4h12v8H7l-4 3z" fill="#10234a"/></svg></span><span><b>Across England</b>Support by phone and video call</span></div>
  </div>
@@ -297,7 +300,7 @@ footer a:hover{color:var(--gold2)}
     <div class="k">For children's homes</div>
     <h3>You want to give children the best care, and show it</h3>
     <p>Independent quality assurance and practice support for registered managers and providers who want to be confident before Ofsted arrives.</p>
-    <ul><li>Mock inspections and practice audits</li><li>Policy and procedure review</li><li>Safeguarding training for staff</li></ul>
+    <ul><li>Regulation 44 independent visits</li><li>Mock inspections and practice audits</li><li>Policy and procedure review</li></ul>
     <a class="btn navy" href="#homes">Support for children's homes</a>
    </div>
   </div>
@@ -336,17 +339,37 @@ footer a:hover{color:var(--gold2)}
   <h2>Consultancy for children's homes</h2>
   <p class="lead" style="margin-top:18px">Independent, practical support for registered managers and responsible individuals. We look at your home the way an inspector would, and help you put things right before anyone else has to point them out.</p>
   <div class="grid3">
+   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="3" y="2" width="12" height="14" rx="1" fill="none" stroke="#10234a" stroke-width="2"/><path d="M6 6h6M6 9h6" stroke="#10234a" stroke-width="1.6"/><path d="M6.5 12.5l1.6 1.5 3.4-3.5" stroke="#b8892f" stroke-width="2" fill="none"/></svg></span><h3>Regulation 44 visits</h3><p>Independent monthly visits under the Children's Homes Regulations 2015. We speak with children and staff, review records, and send a written report to you, the responsible individual and Ofsted.</p></div>
    <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5" fill="none" stroke="#10234a" stroke-width="2"/><path d="M12 12l4 4" stroke="#b8892f" stroke-width="2.4"/></svg></span><h3>Mock inspections</h3><p>A full review against the Ofsted inspection framework for children's homes, with a clear written report and action plan.</p></div>
    <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2h10v14H4z" fill="none" stroke="#10234a" stroke-width="2"/><path d="M7 6h4M7 9h4M7 12h2" stroke="#b8892f" stroke-width="2"/></svg></span><h3>Practice audits</h3><p>Case files, care plans, risk assessments and daily records checked for quality, consistency and the child's voice.</p></div>
    <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3h12v4H3zM3 9h12v6H3z" fill="none" stroke="#10234a" stroke-width="2"/></svg></span><h3>Policy review</h3><p>Policies and procedures brought up to date with the Children's Homes Regulations and the Quality Standards.</p></div>
-   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1l7 2.6v5.3c0 4.4-3 7.8-7 9.1-4-1.3-7-4.7-7-9.1V3.6z" fill="none" stroke="#10234a" stroke-width="2"/></svg></span><h3>Safeguarding training</h3><p>Practical sessions for staff teams, built around real situations in residential care.</p></div>
+   
    <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 14l4-5 3 3 6-8" fill="none" stroke="#10234a" stroke-width="2"/><circle cx="15" cy="4" r="2" fill="#b8892f"/></svg></span><h3>Improvement support</h3><p>Help to act on inspection findings or concerns, with clear priorities and follow-up visits.</p></div>
    <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="6" cy="7" r="2.5" fill="#10234a"/><circle cx="12" cy="7" r="2.5" fill="#b8892f"/><path d="M1.5 15c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M7.5 15c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" fill="none" stroke="#10234a" stroke-width="1.6"/></svg></span><h3>Mentoring for managers</h3><p>Reflective support for registered managers and senior staff carrying the weight of the home.</p></div>
   </div>
  </div>
 </section>
 
-<section class="band" id="how">
+<section class="band" id="training">
+ <div class="wrap">
+  <h2>Children's safeguarding training</h2>
+  <p class="lead">Practical, engaging safeguarding training for any organisation that works with children, delivered by an experienced social worker who has made these decisions in practice. Sessions reflect current statutory guidance, including Working Together to Safeguard Children.</p>
+  <div class="sit" aria-label="Organisations we train">
+   <span>Schools and colleges</span><span>Nurseries and early years</span><span>Children's homes</span><span>Fostering agencies</span><span>Charities and voluntary groups</span><span>Sports and youth clubs</span><span>Faith organisations</span>
+  </div>
+  <div class="grid3">
+   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1l7 2.6v5.3c0 4.4-3 7.8-7 9.1-4-1.3-7-4.7-7-9.1V3.6z" fill="none" stroke="#10234a" stroke-width="2"/></svg></span><h3>Safeguarding awareness</h3><p>For all staff and volunteers: recognising the signs of abuse and neglect, and knowing exactly what to do when you are worried about a child.</p></div>
+   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="6" r="3" fill="#10234a"/><path d="M3 16c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" fill="#10234a"/></svg></span><h3>Designated safeguarding leads</h3><p>In-depth training for safeguarding leads and managers on their role, thresholds, referrals and working with children's services.</p></div>
+   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="#10234a" stroke-width="2"/><circle cx="9" cy="9" r="2.5" fill="#b8892f"/></svg></span><h3>Exploitation and contextual safeguarding</h3><p>Understanding child criminal and sexual exploitation, county lines and risks to children outside the home.</p></div>
+   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="3" width="14" height="10" rx="1" fill="none" stroke="#10234a" stroke-width="2"/><path d="M6 16h6" stroke="#b8892f" stroke-width="2"/></svg></span><h3>Online safety</h3><p>The risks children face online and how staff can respond, from harmful content to grooming and sharing images.</p></div>
+   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2h7l3 3v11H4z" fill="none" stroke="#10234a" stroke-width="2"/><path d="M7 10l2 2 3-4" stroke="#b8892f" stroke-width="2" fill="none"/></svg></span><h3>Recording and referrals</h3><p>How to record concerns clearly, share information appropriately and make referrals that children's services can act on.</p></div>
+   <div class="svc"><span class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 4h12v8H7l-4 3z" fill="#10234a"/></svg></span><h3>Tailored sessions</h3><p>Training built around your setting, your policies and the situations your staff actually face, delivered in person or online.</p></div>
+   </div>
+  <a class="btn navy" href="#contact" style="margin-top:32px">Ask about training</a>
+ </div>
+</section>
+
+<section class="band tint" id="how">
  <div class="wrap">
   <h2>How it works</h2>
   <p class="lead" style="margin-top:18px">Simple, clear and agreed with you at every stage.</p>
@@ -358,12 +381,12 @@ footer a:hover{color:var(--gold2)}
  </div>
 </section>
 
-<section class="band about tint" id="about">
+<section class="band about" id="about">
  <div class="wrap">
   <div class="seal"><img src="/logo.webp" alt="Sercora Social Care Consultancy logo: a shield with a tree and two children" width="560" height="588" loading="lazy"></div>
   <div>
    <h2>About Sercora</h2>
-   <p class="lead" style="margin-top:18px">Sercora Social Care Consultancy was founded by a qualified social worker, registered with Social Work England, with a background in local authority children's services.</p>
+   <p class="lead" style="margin-top:18px">Sercora Social Care Consultancy was founded by a qualified social worker with 17 years' experience, registered with Social Work England, with a background in local authority children's services.</p>
    <p>Having worked inside the system, we know how decisions get made, what professionals are looking for, and how confusing it can feel from the other side of the table. Sercora exists to close that gap: to give parents a fair chance to be heard, and to help children's homes deliver the care children deserve.</p>
    <p>Supporting families. Strengthening services.</p>
    <div class="vals">
@@ -375,7 +398,7 @@ footer a:hover{color:var(--gold2)}
  </div>
 </section>
 
-<section class="band" id="faq">
+<section class="band tint" id="faq">
  <div class="wrap">
   <h2 style="text-align:center">Common questions</h2>
   <div class="faq">
@@ -405,7 +428,7 @@ footer a:hover{color:var(--gold2)}
    </div>
    <div><label for="f-email">Email address</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
    <div><label for="f-who">I am</label>
-    <select id="f-who" name="who"><option>A parent with children's services involved</option><option>A father seeking contact with my child</option><option>A parent in another situation</option><option>A children's home manager or provider</option><option>A professional or organisation</option></select></div>
+    <select id="f-who" name="who"><option>A parent with children's services involved</option><option>A father seeking contact with my child</option><option>A parent in another situation</option><option>A children's home manager or provider</option><option>An organisation interested in safeguarding training</option><option>A professional or organisation</option></select></div>
    <div><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" placeholder="A few lines about your situation is plenty." required></textarea></div>
    <div class="chk"><input id="f-ok" type="checkbox" required><label for="f-ok">I agree to Sercora using these details to respond to my enquiry, as set out in the privacy notice.</label></div>
    <input type="checkbox" id="f-bot" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
@@ -422,9 +445,9 @@ footer a:hover{color:var(--gold2)}
   <div class="fgrid">
    <div>
     <div class="fbrand"><span><img src="/mark.webp" alt="" width="180" height="213" loading="lazy"></span><div><b>SERCORA</b><i>Supporting families. Strengthening services.</i></div></div>
-    <p>Independent social work support for parents, fathers and children's homes across England.</p>
+    <p>Independent social work support for parents, fathers, children's homes and organisations across England.</p>
    </div>
-   <div><h4>Services</h4><ul><li><a href="#parents">Parent advocacy</a></li><li><a href="#fathers">Support for fathers</a></li><li><a href="#homes">Children's homes consultancy</a></li><li><a href="#how">How it works</a></li></ul></div>
+   <div><h4>Services</h4><ul><li><a href="#parents">Parent advocacy</a></li><li><a href="#fathers">Support for fathers</a></li><li><a href="#homes">Children's homes consultancy</a></li><li><a href="#training">Safeguarding training</a></li><li><a href="#how">How it works</a></li></ul></div>
    <div><h4>Sercora</h4><ul><li><a href="#about">About</a></li><li><a href="#faq">FAQs</a></li><li><a href="#contact">Contact</a></li><li><a href="#privacy">Privacy notice</a></li></ul></div>
   </div>
   <div class="legal">
